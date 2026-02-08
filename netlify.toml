@@ -1,0 +1,6 @@
+[build]
+  command = "npm install --prefix web && npm run build --prefix web"
+  publish = "web/dist"
+
+[functions]
+  directory = "netlify/functions"

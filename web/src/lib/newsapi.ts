@@ -45,7 +45,7 @@ export async function fetchNews(params: FetchParams): Promise<NewsApiResponse> {
     query.set("categories", params.category);
   }
 
-  const url = `/api/news/all?${query.toString()}`;
+  const url = `/.netlify/functions/news-all?${query.toString()}`;
   console.log(`[news-reader] GET ${url}`);
 
   const response = await fetch(url);

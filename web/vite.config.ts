@@ -6,9 +6,15 @@ export default defineConfig({
   server: {
     port: 5176,
     proxy: {
-      "/api": {
+      "/.netlify/functions/news-all": {
         target: "http://localhost:5177",
-        changeOrigin: true
+        changeOrigin: true,
+        rewrite: (path) => path.replace("/.netlify/functions/news-all", "/api/news/all")
+      },
+      "/.netlify/functions/health": {
+        target: "http://localhost:5177",
+        changeOrigin: true,
+        rewrite: (path) => path.replace("/.netlify/functions/health", "/api/health")
       }
     }
   }
